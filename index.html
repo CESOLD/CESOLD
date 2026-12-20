@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CESOLD: formación en soldadura y soluciones industriales en Barranquilla, Colombia.">
+  <title>CESOLD | Soluciones industriales</title>
+<link rel="icon" type="image/png" href="favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --rojo: #e31b23;
+      --azul: #10283d;
+      --oscuro: #081724;
+      --gris: #687681;
+      --fondo: #f4f6f8;
+      --blanco: #ffffff;
+      --titulos: "Montserrat", sans-serif;
+      --texto: "Inter", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 95px;
+    }
+
+    body {
+      margin: 0;
+      color: #202a33;
+      background: var(--blanco);
+      font-family: var(--texto);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, nav, button, .boton, .etiqueta {
+      font-family: var(--titulos);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .contenedor {
+      width: min(1180px, 91%);
+      margin: 0 auto;
+    }
+
+    .barra-superior {
+      padding: 8px 0;
+      color: #d9e1e8;
+      background: var(--oscuro);
+      font-size: 0.78rem;
+    }
+
+    .barra-superior .contenedor {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 3px 18px rgba(8, 23, 36, 0.08);
+    }
+
+    .navegacion {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      width: 190px;
+      max-height: 60px;
+      object-fit: contain;
+    }
+
+    .enlaces {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+      color: var(--azul);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .enlaces a:hover {
+      color: var(--rojo);
+    }
+
+    .boton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 19px;
+      border: 0;
+      border-radius: 4px;
+      color: var(--blanco);
+      background: var(--rojo);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .boton:hover {
+      background: #b9141b;
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      padding: 10px 13px;
+      border: 1px solid #d9e0e5;
+      border-radius: 4px;
+      color: var(--azul);
+      background: white;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 630px;
+      display: flex;
+      align-items: center;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(4, 15, 24, 0.93), rgba(4, 15, 24, 0.62) 55%, rgba(4, 15, 24, 0.12)),
+        url("portada.png") center / cover;
+    }
+
+    .hero-texto {
+      max-width: 720px;
+      padding: 78px 0;
+      animation: entrar 0.9s ease-out both;
+    }
+
+    .etiqueta {
+      color: #ff646b;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 16px 0;
+      font-size: clamp(2.7rem, 6vw, 5.1rem);
+      line-height: 1.05;
+      letter-spacing: -2px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 0 28px;
+      color: #e3e9ee;
+      font-size: 1.1rem;
+    }
+
+    .acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .boton-claro {
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: transparent;
+    }
+
+    .boton-claro:hover {
+      color: var(--azul);
+      background: white;
+    }
+
+    .indicadores {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: -32px;
+      border-radius: 6px;
+      background: white;
+      box-shadow: 0 12px 36px rgba(8, 23, 36, 0.13);
+    }
+
+    .indicador {
+      padding: 22px;
+      text-align: center;
+    }
+
+    .indicador + .indicador {
+      border-left: 1px solid #e4e8eb;
+    }
+
+    .indicador strong {
+      display: block;
+      color: var(--azul);
+      font-family: var(--titulos);
+      font-size: 1.35rem;
+    }
+
+    .indicador span {
+      color: var(--gris);
+      font-size: 0.82rem;
+    }
+
+    section {
+      padding: 82px 0;
+    }
+
+    .encabezado {
+      max-width: 750px;
+      margin: 0 auto 36px;
+      text-align: center;
+    }
+
+    .encabezado h2 {
+      margin: 8px 0 12px;
+      color: var(--azul);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.17;
+    }
+
+    .encabezado p {
+      margin: 0;
+      color: var(--gris);
+    }
+
+    .bloques {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .bloque {
+      position: relative;
+      min-height: 310px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      border-radius: 5px;
+      color: white;
+      background-position: center;
+      background-size: cover;
+      isolation: isolate;
+      transition: transform 0.25s ease;
+    }
+
+    .bloque:hover {
+      transform: translateY(-4px);
+    }
+
+    .bloque::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(6, 18, 28, 0.95), rgba(6, 18, 28, 0.05));
+      content: "";
+    }
+
+    .bloque-contenido {
+      padding: 27px;
+    }
+
+    .bloque-contenido span {
+      color: #ff7379;
+      font-family: var(--titulos);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+    }
+
+    .bloque h3 {
+      margin: 7px 0;
+      font-size: 1.4rem;
+      line-height: 1.3;
+    }
+
+    .bloque p {
+      margin: 0;
+      color: #e2e8ed;
+      font-size: 0.9rem;
+    }
+
+    .portafolio {
+      background: var(--fondo);
+    }
+
+    .tarjetas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .tarjeta {
+      padding: 22px;
+      border: 1px solid #e4e8eb;
+      border-radius: 5px;
+      background: white;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tarjeta:hover {
+      border-color: #eea1a5;
+      box-shadow: 0 9px 24px rgba(16, 40, 61, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .numero {
+      color: var(--rojo);
+      font-family: var(--titulos);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .tarjeta h3 {
+      margin: 8px 0;
+      color: var(--azul);
+      font-size: 0.98rem;
+      line-height: 1.4;
+    }
+
+    .tarjeta p {
+      margin: 0;
+      color: var(--gris);
+      font-size: 0.86rem;
+    }
+
+    .proposito {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .proposito img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 5px;
+      box-shadow: 12px 12px 0 var(--rojo);
+    }
+
+    .proposito h2 {
+      margin: 8px 0 14px;
+      color: var(--azul);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.18;
+    }
+
+    .proposito p {
+      color: var(--gris);
+    }
+
+    .valores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 26px;
+    }
+
+    .valor {
+      padding: 7px 11px;
+      border: 1px solid #dce2e7;
+      border-radius: 3px;
+      color: var(--azul);
+      background: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      grid-template-rows: 190px 190px;
+      gap: 13px;
+    }
+
+    .galeria img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 4px;
+      transition: transform 0.25s ease;
+    }
+
+    .galeria img:hover {
+      transform: scale(1.025);
+    }
+
+    .galeria img:first-child {
+      grid-row: span 2;
+    }
+
+    .llamado {
+      padding: 65px 0;
+      color: white;
+      background:
+        linear-gradient(100deg, rgba(8, 23, 36, 0.96), rgba(16, 40, 61, 0.84)),
+        url("fabricacion.png") center / cover;
+    }
+
+    .llamado-contenido {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .llamado h2 {
+      max-width: 700px;
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.22;
+    }
+
+    .contacto {
+      background: var(--fondo);
+    }
+
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      padding: 30px;
+      border-radius: 5px;
+      color: white;
+      background: var(--azul);
+    }
+
+    .panel h3 {
+      margin-top: 0;
+      font-size: 1.3rem;
+    }
+
+    .panel p {
+      color: #d9e2e9;
+    }
+
+    .dato {
+      margin: 14px 0;
+    }
+
+    .dato strong {
+      display: block;
+      color: #ff858b;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .whatsapp {
+      position: fixed;
+      z-index: 30;
+      right: 22px;
+      bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 16px;
+      border-radius: 50px;
+      color: white;
+      background: #20b968;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      font-family: var(--titulos);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: transform 0.2s ease;
+      animation: aparecer 0.8s 0.7s both;
+    }
+
+    .whatsapp:hover {
+      transform: translateY(-3px);
+      background: #138f4d;
+    }
+
+    .whatsapp svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    footer {
+      padding: 28px 0;
+      color: #cbd5de;
+      background: var(--oscuro);
+      font-size: 0.8rem;
+    }
+
+    .pie {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .revelar {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .revelar.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes entrar {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .navegacion {
+        flex-wrap: wrap;
+        padding: 12px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .enlaces {
+        display: none;
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding: 6px 0 14px;
+      }
+
+      .enlaces.abierto {
+        display: flex;
+      }
+
+      .enlaces a {
+        padding: 11px 5px;
+        border-top: 1px solid #edf0f2;
+      }
+
+      .navegacion > .boton {
+        display: none;
+      }
+
+      .tarjetas {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .barra-superior .contenedor,
+      .llamado-contenido,
+      .pie {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .barra-superior span:last-child {
+        display: none;
+      }
+
+      .logo {
+        width: 160px;
+      }
+
+      .hero {
+        min-height: 540px;
+        background-position: 58% center;
+      }
+
+      h1 {
+        letter-spacing: -1px;
+      }
+
+      .indicadores,
+      .bloques,
+      .tarjetas,
+      .proposito,
+      .contacto-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .indicadores {
+        margin-top: 18px;
+      }
+
+      .indicador + .indicador {
+        border-top: 1px solid #e4e8eb;
+        border-left: 0;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .bloque {
+        min-height: 260px;
+      }
+
+      .proposito img {
+        height: 280px;
+        box-shadow: 8px 8px 0 var(--rojo);
+      }
+
+      .galeria {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 180px 145px 145px;
+      }
+
+      .galeria img:first-child {
+        grid-column: span 2;
+        grid-row: auto;
+      }
+
+      .galeria img:last-child {
+        display: none;
+      }
+
+      .whatsapp {
+        right: 14px;
+        bottom: 14px;
+        padding: 12px;
+      }
+
+      .redes-sociales {
+        margin-right: 0;
+        margin-bottom: 62px;
+      }
+
+      .whatsapp span {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .sin-js .revelar {
+      opacity: 1;
+      transform: none;
+    }
+
+
+    /* Aviso de nueva sede */
+    .sede-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background: rgba(3, 13, 25, .78);
+      backdrop-filter: blur(7px);
+      animation: sedeFade .25s ease-out;
+    }
+    .sede-modal[hidden] { display: none; }
+    .sede-card {
+      position: relative;
+      width: min(920px, 100%);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 28px 90px rgba(0,0,0,.38);
+      animation: sedeUp .35s ease-out;
+    }
+    .sede-card img {
+      width: 100%; height: 100%; min-height: 390px;
+      object-fit: cover;
+    }
+    .sede-copy {
+      padding: clamp(30px, 5vw, 58px);
+      display: flex; flex-direction: column; justify-content: center;
+      text-align: left;
+    }
+    .sede-kicker {
+      margin: 0 0 12px; color: #e51b23; font-weight: 800;
+      font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .sede-copy h2 {
+      margin: 0 0 14px; color: #0b1b2b;
+      font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05;
+    }
+    .sede-copy p { margin: 0 0 22px; color: #536171; line-height: 1.65; }
+    .sede-address { color: #0b1b2b !important; font-weight: 750; }
+    .sede-visit {
+      display: inline-flex; align-self: flex-start; justify-content: center;
+      padding: 14px 22px; border-radius: 8px; color: #fff;
+      background: #e51b23; text-decoration: none; font-weight: 750;
+      transition: transform .2s, background .2s;
+    }
+    .sede-visit:hover { background: #bd1018; transform: translateY(-2px); }
+    .sede-close {
+      position: absolute; top: 14px; right: 14px; z-index: 1;
+      display: grid; place-items: center; width: 42px; height: 42px;
+      border: 0; border-radius: 50%; background: rgba(8, 20, 33, .82);
+      color: #fff; font-size: 27px; line-height: 1; cursor: pointer;
+    }
+    .sede-close:hover { background: #e51b23; }
+    @keyframes sedeFade { from { opacity: 0 } to { opacity: 1 } }
+    @keyframes sedeUp { from { opacity: 0; transform: translateY(16px) scale(.98) } to { opacity: 1; transform: none } }
+    @media (max-width: 680px) {
+      .sede-card { grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto; }
+      .sede-card img { min-height: 0; height: 230px; }
+      .sede-copy { padding: 27px 24px 30px; }
+      .sede-copy h2 { font-size: 2.1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sede-modal, .sede-card { animation: none; }
+    }
+
+
+
+    .redes-sociales {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-right: 125px;
+    }
+
+    .red-social {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      color: #fff;
+      background: #172b3c;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .red-social:hover {
+      background: #e31b23;
+      transform: translateY(-3px);
+    }
+
+    .red-social svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="barra-superior">
+    <div class="contenedor">
+      <span>Barranquilla, Colombia</span>
+      <span>Formación · Ingeniería · Inspección · Fabricación</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="contenedor navegacion">
+      <a href="#inicio" aria-label="Inicio CESOLD">
+        <img class="logo" src="logo-cesold.png" alt="Logo CESOLD">
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="enlaces"
+      >
+        Menú ☰
+      </button>
+
+      <nav class="enlaces" id="enlaces" aria-label="Menú principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#unidades">Unidades de negocio</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <a class="boton" href="#contacto">Hablemos</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="contenedor">
+        <div class="hero-texto">
+          <span class="etiqueta">Soluciones industriales con propósito</span>
+          <h1>Talento que transforma la industria.</h1>
+          <p>
+            Formamos talento, fortalecemos empresas y desarrollamos
+            soluciones industriales desde Barranquilla para Colombia y el mundo.
+          </p>
+
+          <div class="acciones">
+            <a class="boton" href="#portafolio">Explorar portafolio</a>
+            <a class="boton boton-claro" href="#contacto">Contactar a CESOLD</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="contenedor indicadores revelar">
+      <div class="indicador">
+        <strong>+7 años</strong>
+        <span>de experiencia publicada por CESOLD</span>
+      </div>
+      <div class="indicador">
+        <strong>5 procesos</strong>
+        <span>de formación en soldadura</span>
+      </div>
+      <div class="indicador">
+        <strong>15 motores</strong>
+        <span>presentados en el portafolio</span>
+      </div>
+    </div>
+
+    <section id="unidades">
+      <div class="contenedor">
+        <div class="encabezado revelar">
+          <span class="etiqueta">Nuestro ecosistema</span>
+          <h2>Cuatro bloques. Un propósito.</h2>
+          <p>
+            Un portafolio conectado para desarrollar talento,
+            resolver necesidades industriales y crear oportunidades.
+          </p>
+        </div>
+
+        <div class="bloques">
+          <article class="bloque revelar" style="background-image: url('formacion.png')">
+            <div class="bloque-contenido">
+              <span>01 · EDUCACIÓN</span>
+              <h3>Educación y conocimiento</h3>
+              <p>Formación, CESOLD Academy, contenidos y método propio.</p>
+            </div>
+          </article>
+
+          <article class="bloque revelar" style="background-image: url('inspeccion.png')">
+            <div class="bloque-contenido">
+              <span>02 · INDUSTRIA</span>
+              <h3>Servicios e ingeniería</h3>
+              <p>Inspección, calificación, consultoría y soluciones industriales.</p>
+            </div>
+          </article>
+
+          <article class="bloque revelar" style="background-image: url('fabricacion.png')">
+            <div class="bloque-contenido">
+              <span>03 · CRECIMIENTO</span>
+              <h3>Expansión y desarrollo comercial</h3>
+              <p>Alianzas, proyectos institucionales y desarrollo de mercado.</p>
+            </div>
+          </article>
+
+          <article class="bloque revelar" style="background-image: url('ingenieria.png')">
+            <div class="bloque-contenido">
+              <span>04 · TECNOLOGÍA</span>
+              <h3>Tecnología e ingresos recurrentes</h3>
+              <p>Academia digital, inteligencia artificial y acompañamiento empresarial.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="portafolio" id="portafolio">
+      <div class="contenedor">
+        <div class="encabezado revelar">
+          <span class="etiqueta">Lo que hacemos</span>
+          <h2>Portafolio de soluciones</h2>
+          <p>
+            Estas unidades aparecen en la infografía que compartiste.
+            Consulta con CESOLD la disponibilidad de cada servicio.
+          </p>
+        </div>
+
+        <div class="tarjetas">
+          <article class="tarjeta revelar"><span class="numero">01</span><h3>Escuela de soldadura y tecnologías industriales</h3><p>Formación en soldadura, carpintería metálica y áreas industriales.</p></article>
+          <article class="tarjeta revelar"><span class="numero">02</span><h3>Capacitación empresarial</h3><p>Cursos, seminarios y entrenamiento especializado en empresa.</p></article>
+          <article class="tarjeta revelar"><span class="numero">03</span><h3>Ingeniería y calificación de soldadura</h3><p>Desarrollo y calificación de WPS, PQR y WPQ según el alcance aplicable.</p></article>
+          <article class="tarjeta revelar"><span class="numero">04</span><h3>Inspección, END y laboratorio</h3><p>Inspección y ensayos no destructivos y de laboratorio.</p></article>
+          <article class="tarjeta revelar"><span class="numero">05</span><h3>Fabricación metalmecánica</h3><p>Estructuras, tuberías, plataformas y equipos industriales.</p></article>
+          <article class="tarjeta revelar"><span class="numero">06</span><h3>Mantenimiento industrial</h3><p>Mantenimiento, reparación y recuperación de equipos.</p></article>
+          <article class="tarjeta revelar"><span class="numero">07</span><h3>Ingeniería y consultoría</h3><p>Diseño, asesoría normativa, evaluación técnica e interventoría.</p></article>
+          <article class="tarjeta revelar"><span class="numero">08</span><h3>CESOLD Academy</h3><p>Ecosistema educativo digital con cursos y herramientas técnicas.</p></article>
+          <article class="tarjeta revelar"><span class="numero">09</span><h3>Canal de enseñanza CESOLD</h3><p>Contenido técnico, demostraciones y material de formación.</p></article>
+          <article class="tarjeta revelar"><span class="numero">10</span><h3>Contratos empresariales</h3><p>Acompañamiento técnico recurrente y control documental.</p></article>
+          <article class="tarjeta revelar"><span class="numero">11</span><h3>Alianzas e internacionalización</h3><p>Cooperación educativa y oportunidades en otros mercados.</p></article>
+          <article class="tarjeta revelar"><span class="numero">12</span><h3>Proyectos institucionales</h3><p>Participación en proyectos y procesos de contratación pública.</p></article>
+          <article class="tarjeta revelar"><span class="numero">13</span><h3>Equipos y productos industriales</h3><p>Comercialización de equipos, herramientas y consumibles.</p></article>
+          <article class="tarjeta revelar"><span class="numero">14</span><h3>CESOLD IA</h3><p>Herramientas de inteligencia artificial aplicadas a la industria.</p></article>
+          <article class="tarjeta revelar"><span class="numero">15</span><h3>Método CESOLD</h3><p>“Del código al campo”: conocimiento técnico llevado a la práctica.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros">
+      <div class="contenedor proposito">
+        <img class="revelar" src="mantenimiento.png" alt="Trabajo técnico en un entorno industrial">
+
+        <div class="revelar">
+          <span class="etiqueta">Nuestro propósito</span>
+          <h2>Ser respuesta a una necesidad y bendición para muchas personas.</h2>
+          <p>
+            CESOLD conecta formación, conocimiento y soluciones industriales
+            para aportar al desarrollo de las personas y de las empresas.
+          </p>
+
+          <div class="valores">
+            <span class="valor">Fe</span>
+            <span class="valor">Disciplina</span>
+            <span class="valor">Empresa</span>
+            <span class="valor">Expansión</span>
+            <span class="valor">Patrimonio</span>
+            <span class="valor">Legado</span>
+          </div>
+
+          <a class="boton" href="#contacto">Conversemos</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="contenedor">
+        <div class="encabezado revelar">
+          <span class="etiqueta">Trabajo en acción</span>
+          <h2>Experiencia que se ve en campo</h2>
+          <p>Formación, inspección, ingeniería y fabricación.</p>
+        </div>
+
+        <div class="galeria">
+          <img class="revelar" src="formacion.png" alt="Entrenamiento práctico en soldadura">
+          <img class="revelar" src="inspeccion.png" alt="Inspección técnica de una soldadura">
+          <img class="revelar" src="fabricacion.png" alt="Fabricación de estructuras industriales">
+          <img class="revelar" src="ingenieria.png" alt="Planeación e ingeniería industrial">
+          <img class="revelar" src="mantenimiento.png" alt="Mantenimiento de equipos industriales">
+        </div>
+      </div>
+    </section>
+
+    <section class="llamado">
+      <div class="contenedor llamado-contenido">
+        <h2>¿Tienes un proyecto o necesitas formación para tu equipo?</h2>
+        <a class="boton" href="#contacto">Hablemos de tu necesidad</a>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="contenedor">
+        <div class="encabezado revelar">
+          <span class="etiqueta">Contacto</span>
+          <h2>Conectemos con CESOLD</h2>
+          <p>Cuéntanos qué necesitas y el equipo podrá orientarte.</p>
+        </div>
+
+        <div class="contacto-grid">
+          <div class="panel revelar">
+            <h3>Estamos en Barranquilla</h3>
+            <div class="dato"><strong>Dirección</strong>Cra. 33 #44-47, Barrio Chiquinquirá, Barranquilla, Colombia.</div>
+            <div class="dato"><strong>Teléfono</strong>+57 300 764 5252</div>
+            <div class="dato"><strong>Correo</strong>cesolddelcaribe@gmail.com</div>
+          </div>
+
+          <div class="panel revelar">
+            <h3>Atención directa por WhatsApp</h3>
+            <p>Consulta cursos, servicios industriales o atención para empresas.</p>
+            <a class="boton" href="https://wa.me/573007645252" target="_blank" rel="noopener noreferrer">
+              Escribir por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor pie">
+      <span>© 2026 CESOLD · Centro de Soluciones Industriales</span>
+      <span>Fe · Disciplina · Empresa · Expansión · Patrimonio · Legado</span>
+
+      <div class="redes-sociales" aria-label="Redes sociales de CESOLD">
+        <a class="red-social" href="https://www.tiktok.com/@cesold_" target="_blank" rel="noopener noreferrer" aria-label="Visitar TikTok de CESOLD" title="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.1V2h-3.4v13.7a2.9 2.9 0 1 1-2.9-2.9c.3 0 .7.1 1 .2v-3.5a6.3 6.3 0 1 0 5.3 6.2V8.8a8.2 8.2 0 0 0 4.8 1.5V6.9c-.4 0-.7-.1-1-.2Z"/>
+          </svg>
+        </a>
+        <a class="red-social" href="https://www.instagram.com/cesolddelcaribe/?hl=es-la" target="_blank" rel="noopener noreferrer" aria-label="Visitar Instagram de CESOLD" title="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.5-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/573007645252" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp de CESOLD">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.02 3.2A12.72 12.72 0 0 0 5.08 22.4L3.3 28.9l6.66-1.75A12.72 12.72 0 1 0 16.02 3.2Zm0 23.2c-2 0-3.96-.54-5.66-1.56l-.4-.24-3.95 1.04 1.05-3.85-.26-.4a10.49 10.49 0 1 1 9.22 5.01Zm5.76-7.86c-.32-.16-1.89-.93-2.18-1.03-.29-.11-.5-.16-.7.16-.22.32-.82 1.03-1 1.24-.19.22-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.6-.95-.84-1.6-1.88-1.79-2.2-.19-.32-.02-.49.14-.65.15-.14.32-.37.48-.55.16-.19.22-.32.32-.54.11-.22.06-.4-.02-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.53-.53-.71-.54h-.6c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.64 0 1.56 1.13 3.07 1.29 3.29.16.22 2.23 3.4 5.4 4.77.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.4.19-1.53-.08-.14-.29-.22-.61-.38Z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    const botonMenu = document.querySelector("#menu-toggle");
+    const enlaces = document.querySelector("#enlaces");
+
+    botonMenu.addEventListener("click", () => {
+      const abierto = enlaces.classList.toggle("abierto");
+      botonMenu.setAttribute("aria-expanded", abierto);
+    });
+
+    enlaces.querySelectorAll("a").forEach((enlace) => {
+      enlace.addEventListener("click", () => {
+        enlaces.classList.remove("abierto");
+        botonMenu.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.documentElement.classList.remove("sin-js");
+
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add("visible");
+          observador.unobserve(entrada.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".revelar").forEach((elemento) => {
+      observador.observe(elemento);
+    });
+  </script>
+
+
+  <div class="sede-modal" id="sedeModal" role="dialog" aria-modal="true" aria-labelledby="sedeTitle">
+    <article class="sede-card">
+      <button class="sede-close" type="button" aria-label="Cerrar anuncio">&times;</button>
+      <img src="cesold.jpg" alt="Nueva sede de CESOLD" />
+      <div class="sede-copy">
+        <p class="sede-kicker">Un nuevo espacio para crecer</p>
+        <h2 id="sedeTitle">¡Nueva Sede<br>CESOLD!</h2>
+        <p>Estamos felices de recibirte en nuestra nueva sede. Ven y conoce todo lo que tenemos para ofrecerte.</p>
+        <p class="sede-address">Cra. 33 #44-47<br>Barrio Chiquinquirá Barranquilla,Colombia</p>
+        <a class="sede-visit" href="https://www.google.com/maps/search/?api=1&query=Cra.+33+%2344-47%2C+Barrio+Chiquinquir%C3%A1%2C+Barranquilla%2C+Colombia" target="_blank" rel="noopener noreferrer">Visítanos</a>
+      </div>
+    </article>
+  </div>
+  <script>
+    (() => {
+      const modal = document.getElementById('sedeModal');
+      const closeButton = modal.querySelector('.sede-close');
+      const closeModal = () => { modal.hidden = true; document.body.style.overflow = ''; };
+      document.body.style.overflow = 'hidden';
+      closeButton.addEventListener('click', closeModal);
+      modal.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeModal(); });
+    })();
+  </script>
+
+</body>
+</html>
