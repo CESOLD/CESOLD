@@ -789,10 +789,74 @@
       fill: currentColor;
     }
 
+
+
+    .progreso-scroll {
+      position: fixed;
+      z-index: 1001;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      pointer-events: none;
+      background: rgba(227, 27, 35, 0.12);
+    }
+
+    .progreso-scroll span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, #e31b23, #ff7a55);
+      box-shadow: 0 0 12px rgba(227, 27, 35, 0.45);
+      transition: width 0.08s linear;
+    }
+
+    .cinta-servicios {
+      overflow: hidden;
+      margin-top: 54px;
+      color: #fff;
+      background: linear-gradient(105deg, #081724, #10283d 55%, #081724);
+      border-top: 1px solid rgba(255,255,255,.08);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .cinta-servicios__pista {
+      display: flex;
+      width: max-content;
+      animation: cintaMovimiento 32s linear infinite;
+    }
+
+    .cinta-servicios:hover .cinta-servicios__pista {
+      animation-play-state: paused;
+    }
+
+    .cinta-servicios__grupo {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      padding: 15px 13px;
+      white-space: nowrap;
+      font-family: var(--titulos);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .cinta-servicios__grupo span:nth-child(even) {
+      color: #ff646b;
+      font-size: 1rem;
+    }
+
+    @keyframes cintaMovimiento {
+      to { transform: translateX(-50%); }
+    }
+
   </style>
 </head>
 
 <body>
+  <div class="progreso-scroll" aria-hidden="true"><span id="progresoScroll"></span></div>
   <div class="barra-superior">
     <div class="contenedor">
       <span>Barranquilla, Colombia</span>
@@ -859,6 +923,25 @@
       <div class="indicador">
         <strong>15 motores</strong>
         <span>presentados en el portafolio</span>
+      </div>
+    </div>
+
+    <div class="cinta-servicios" aria-label="Servicios y especialidades de CESOLD">
+      <div class="cinta-servicios__pista">
+        <div class="cinta-servicios__grupo" aria-hidden="true">
+          <span>Formación de talento</span><span>✦</span>
+          <span>Ingeniería industrial</span><span>✦</span>
+          <span>Inspección y ensayos</span><span>✦</span>
+          <span>Fabricación metalmecánica</span><span>✦</span>
+          <span>Soluciones con propósito</span><span>✦</span>
+        </div>
+        <div class="cinta-servicios__grupo" aria-hidden="true">
+          <span>Formación de talento</span><span>✦</span>
+          <span>Ingeniería industrial</span><span>✦</span>
+          <span>Inspección y ensayos</span><span>✦</span>
+          <span>Fabricación metalmecánica</span><span>✦</span>
+          <span>Soluciones con propósito</span><span>✦</span>
+        </div>
       </div>
     </div>
 
@@ -1063,6 +1146,16 @@
     });
 
     document.documentElement.classList.remove("sin-js");
+
+    const barraProgreso = document.querySelector("#progresoScroll");
+    const actualizarProgreso = () => {
+      const alturaRecorrible = document.documentElement.scrollHeight - window.innerHeight;
+      const avance = alturaRecorrible > 0 ? (window.scrollY / alturaRecorrible) * 100 : 0;
+      barraProgreso.style.width = `${avance}%`;
+    };
+    window.addEventListener("scroll", actualizarProgreso, { passive: true });
+    window.addEventListener("resize", actualizarProgreso);
+    actualizarProgreso();
 
     const observador = new IntersectionObserver((entradas) => {
       entradas.forEach((entrada) => {
