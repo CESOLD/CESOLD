@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="CESOLD: formación en soldadura y soluciones industriales en Barranquilla, Colombia.">
   <title>CESOLD | Centro de Soluciones Industriales</title>
+  <!-- Cambio de prueba para verificar la conexión con GitHub Desktop. -->
 <link rel="icon" type="image/png" href="favicon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -370,6 +371,22 @@
 
     .proposito p {
       color: var(--gris);
+    }
+
+    .trayectoria-figura {
+      margin: 0;
+    }
+
+    .trayectoria-figura img {
+      display: block;
+      object-position: center top;
+    }
+
+    .trayectoria-figura figcaption {
+      margin-top: 18px;
+      color: var(--gris);
+      font-size: 0.86rem;
+      font-weight: 700;
     }
 
     .valores {
@@ -1086,27 +1103,42 @@
     </section>
 
     <section id="nosotros">
-      <div class="contenedor proposito">
-        <img class="revelar" src="mantenimiento.png" alt="Trabajo técnico en un entorno industrial">
+      <div class="contenedor">
+        <div class="encabezado revelar">
+          <span class="etiqueta">Trayectoria CESOLD</span>
+          <h2>Experiencia que forma y transforma la industria</h2>
+          <p>Conocimiento técnico, compromiso con la calidad y vocación por compartir lo aprendido.</p>
+        </div>
 
-        <div class="revelar">
-          <span class="etiqueta">Nuestro propósito</span>
-          <h2>Ser respuesta a una necesidad y bendición para muchas personas.</h2>
-          <p>
-            CESOLD conecta formación, conocimiento y soluciones industriales
-            para aportar al desarrollo de las personas y de las empresas.
-          </p>
+        <div class="proposito">
+          <figure class="trayectoria-figura revelar">
+            <img src="javith-pertuz.png" alt="Ing. Javith de Jesús Pertuz Ricardo con camisa blanca CESOLD y brazos cruzados">
+            <figcaption>Javith de Jesús Pertuz Ricardo · CESOLD</figcaption>
+          </figure>
 
-          <div class="valores">
-            <span class="valor">Fe</span>
-            <span class="valor">Disciplina</span>
-            <span class="valor">Empresa</span>
-            <span class="valor">Expansión</span>
-            <span class="valor">Patrimonio</span>
-            <span class="valor">Legado</span>
+          <div class="revelar">
+            <span class="etiqueta">Perfil profesional</span>
+            <h2>Ing. Javith de Jesús Pertuz Ricardo</h2>
+            <p>
+              Ingeniero electromecánico con cerca de 30 años de experiencia en el sector de la soldadura. A lo largo de su
+              trayectoria se ha enfocado en la formación técnica, la inspección y la calificación de soldadores, así como en
+              el desarrollo de soluciones para la industria.
+            </p>
+            <p>
+              Cuenta con certificaciones AWS como <strong>CWE (Certified Welding Educator)</strong> y
+              <strong>CWI (Certified Welding Inspector)</strong>. Desde CESOLD comparte su experiencia y conocimiento para apoyar
+              el crecimiento de profesionales y fortalecer la calidad de los procesos industriales.
+            </p>
+
+            <div class="valores">
+              <span class="valor">30 años en soldadura</span>
+              <span class="valor">Instructor AWS · CWE</span>
+              <span class="valor">Inspector AWS · CWI</span>
+              <span class="valor">Formación e inspección</span>
+            </div>
+
+            <a class="boton" href="https://www.linkedin.com/in/javith-de-jes%C3%BAs-pertuz-ricardo-b7915754/" target="_blank" rel="noopener noreferrer">Ver perfil en LinkedIn</a>
           </div>
-
-          <a class="boton" href="#contacto">Conversemos</a>
         </div>
       </div>
     </section>
